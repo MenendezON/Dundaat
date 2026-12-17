@@ -1,6 +1,7 @@
 "use client";
+import Chat from "./chat";
 import { useData } from "./use-inventory";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import {
   Heart,
   Search,
@@ -9,8 +10,6 @@ import {
   Grid2X2,
   ArrowRight,
   MapPin,
-  MessageCircle,
-  X,
   Sofa,
   Lamp,
   Tag,
@@ -30,19 +29,13 @@ const deals = "Bons plans",
   all = "Tous les articles",
   favorites = "Favoris",
   recent = "Derniers arrivages";
-const whatsapp = (process.env.NEXT_PUBLIC_WHATSAPP || "")
-  .replace(/[\s().-]/g, "")
-  .replace(/^(?:\+221|00221|221)/, "");
-const whatsappHref = /^7\d{8}$/.test(whatsapp)
-  ? "https://wa.me/221" + whatsapp
-  : "";
 export default function Storefront({ filters }: { filters?: Filters }) {
   const { shops, sales: demoSales, version } = useData();
   const router = useRouter();
   const [mode, setMode] = useState(recent);
   const [query, setQuery] = useState(filters?.q || "");
   const [saved, setSaved] = useState<number[]>([]);
-  const modal = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
     function refresh() {
       try {
@@ -365,39 +358,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
           </footer>
         )}
       </main>
-      {whatsappHref ? (
-        <a
-          className="wa"
-          aria-label="WhatsApp"
-          href={whatsappHref}
-          rel="noreferrer"
-        >
-          <MessageCircle size={29} />
-        </a>
-      ) : (
-        <button
-          className="wa"
-          aria-label="WhatsApp"
-          onClick={() => modal.current?.showModal()}
-        >
-          <MessageCircle size={29} />
-        </button>
-      )}
-      <dialog ref={modal} aria-label="Aperçu">
-        <button
-          className="heart"
-          aria-label="Fermer"
-          onClick={() => modal.current?.close()}
-        >
-          <X />
-        </button>
-        <h2>WhatsApp</h2>
-        <p className="mt-4">
-          {version
-            ? "Le numéro de contact est indisponible."
-            : "Démonstration · Aucun message ne sera envoyé."}
-        </p>
-      </dialog>
+      <Chat />
     </>
   );
 }

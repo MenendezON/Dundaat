@@ -1,4 +1,5 @@
 "use client";
+import Chat from "../../chat";
 import { useData } from "../../use-inventory";
 import { useState, useRef, useEffect } from "react";
 import { useInventory } from "../../use-inventory";
@@ -379,6 +380,14 @@ export default function Product({
           </div>
         </div>
       </main>
+      <Chat
+        product={{
+          title: i.title + detail,
+          price: formatPrice(cost),
+          photo: photos[0],
+          link,
+        }}
+      />
       <dialog
         ref={dialog}
         aria-label={view}
