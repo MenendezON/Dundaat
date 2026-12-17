@@ -1,0 +1,243 @@
+.product header {
+  flex-wrap: nowrap;
+  gap: 3px;
+  padding: 12px 0;
+}
+.product header button,
+.product dialog button {
+  min-width: 44px;
+}
+.product header a {
+  margin: 0 auto 0 0;
+}
+.product header button[aria-pressed="true"] {
+  color: var(--clay);
+}
+.product main {
+  max-width: 1060px;
+}
+.crumb {
+  font-size: 13px;
+  color: var(--green);
+  margin: 4px 0 14px;
+}
+.crumb a:hover {
+  text-decoration: underline;
+}
+.photo {
+  width: 100%;
+  position: relative;
+  background: var(--sand);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.photo svg {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: #fffcf6;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 12px;
+}
+.piece {
+  display: grid;
+  gap: 20px;
+}
+.stock {
+  background: #dfecdf;
+  color: var(--green);
+  border-radius: 22px;
+  padding: 5px 14px;
+  font-weight: 600;
+}
+.unavailable {
+  background: #f6dfb4;
+  color: #694517;
+}
+.details h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 10px 0 5px;
+}
+.amount {
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--clay);
+}
+.specs {
+  display: flex;
+  gap: 24px;
+  color: #62584c;
+  font-size: 14px;
+  margin: 15px 0;
+  padding: 13px 0;
+  border-block: 1px solid #dfd1bf;
+}
+.details strong {
+  display: block;
+  color: var(--green);
+}
+.seller,
+.seller span,
+.pager,
+.contact,
+.buy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.seller {
+  padding: 15px;
+  margin: 18px 0;
+  background: var(--sand);
+  border-radius: 16px;
+  font-size: 14px;
+  gap: 14px;
+}
+.seller > svg:last-child {
+  margin-left: auto;
+}
+.seller span {
+  gap: 4px;
+}
+.seller svg {
+  flex-shrink: 0;
+}
+.pager {
+  justify-content: center;
+}
+.buy {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 4% calc(12px + env(safe-area-inset-bottom));
+  background: #fffcf6;
+  box-shadow: 0 -4px 20px #27180312;
+  z-index: 2;
+}
+.buy button {
+  background: var(--green);
+  color: white;
+  width: 100%;
+  border-radius: 32px;
+  padding: 15px 7px;
+  font-size: clamp(14px, 4vw, 17px);
+}
+.contact {
+  margin: 14px 0;
+}
+.contact button {
+  border: 1px solid #cebaa5;
+  flex: 1;
+  padding: 10px 6px;
+  border-radius: 15px;
+  font-size: 14px;
+}
+.contact svg {
+  flex-shrink: 0;
+}
+.product dialog {
+  overflow-wrap: anywhere;
+}
+.product dialog a,
+.alternative {
+  display: block;
+  color: var(--green);
+  padding: 12px 0;
+  text-decoration: underline;
+}
+.product .zoom {
+  width: min(96%, 800px);
+}
+.zoom img {
+  width: 100%;
+  height: 65dvh;
+  object-fit: contain;
+}
+.product label {
+  display: block;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.product input {
+  display: block;
+  border: 1px solid #cebaa5;
+  padding: 10px;
+  width: 100%;
+  border-radius: 10px;
+}
+.preview {
+  white-space: pre-line;
+  padding: 12px;
+  background: var(--sand);
+  margin-bottom: 14px;
+  border-radius: 12px;
+}
+@media (min-width: 800px) {
+  .product header {
+    max-width: 1060px;
+    padding: 24px 0;
+  }
+  .piece {
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+  }
+  .photo img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .buy {
+    position: static;
+    box-shadow: none;
+    padding: 0;
+  }
+  .crumb {
+    margin: 8px 0 24px;
+  }
+}
+.options {
+  margin: 16px 0;
+  font-size: 14px;
+}
+.options > button,
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 14px;
+}
+.options > button {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  border: 1px solid #cdbda9;
+  margin: 7px 0;
+}
+.options > button[aria-pressed="true"] {
+  background: #e8f2e9;
+  border-color: var(--green);
+}
+.options > button:disabled {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+.quantity {
+  justify-content: space-between;
+  background: var(--sand);
+  margin-top: 9px;
+}
+.quantity button {
+  width: 44px;
+  background: white;
+  border-radius: 50%;
+  font-size: 22px;
+}

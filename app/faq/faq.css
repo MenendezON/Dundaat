@@ -1,0 +1,125 @@
+.faq header {
+  flex-wrap: nowrap;
+}
+.faq header a,
+.topics a,
+.ask a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 600;
+  margin: 0;
+  font-size: 14px;
+}
+.faq header img {
+  max-width: 55vw;
+}
+.faqintro {
+  background: var(--green);
+  color: white;
+  padding: clamp(22px, 4vw, 46px);
+  border-radius: 20px;
+}
+.faqintro h1 {
+  color: #fffcf6;
+  font-size: clamp(30px, 7vw, 48px);
+}
+.faqintro p,
+.ask p {
+  margin-top: 12px;
+  line-height: 1.55;
+}
+.faqbody {
+  display: grid;
+  gap: 28px;
+  margin-top: 22px;
+}
+.topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-self: start;
+}
+.topics a {
+  padding: 10px;
+  background: var(--sand);
+  border-radius: 14px;
+  line-height: 1.3;
+  font-size: clamp(13px, 3.6vw, 16px);
+}
+.topics svg,
+.answers svg {
+  flex-shrink: 0;
+  color: var(--clay);
+}
+.answers {
+  scroll-margin-top: 24px;
+  margin-bottom: 34px;
+}
+.answers h2,
+.ask h2 {
+  font-size: clamp(25px, 3vw, 32px);
+  margin-bottom: 8px;
+}
+.answers details {
+  border-bottom: 1px solid #e0d3c3;
+}
+.answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+  padding: 16px 0;
+  min-height: 52px;
+}
+.answers summary::-webkit-details-marker {
+  display: none;
+}
+.answers details[open] svg {
+  transform: rotate(180deg);
+}
+.answers details p {
+  line-height: 1.65;
+  margin: 0 0 18px;
+  max-width: 65ch;
+}
+.ask {
+  padding: 24px;
+  background: var(--sand);
+  border-radius: 20px;
+}
+.ask a {
+  margin: 14px 12px 0 0;
+}
+.ask a:first-of-type {
+  padding: 10px 16px;
+  color: white;
+  background: var(--clay);
+  border-radius: 24px;
+}
+.faq a:hover,
+.answers summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 800px) {
+  .faqbody {
+    grid-template-columns: 260px 1fr;
+    gap: 6%;
+    margin: 40px auto 0;
+    max-width: 1040px;
+  }
+  .topics {
+    position: sticky;
+    top: 24px;
+    grid-template-columns: 1fr;
+  }
+  .topics a {
+    padding: 16px;
+  }
+}

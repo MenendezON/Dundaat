@@ -1,0 +1,194 @@
+.stats .metrics,
+.stats .ranks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.stats .metrics > div,
+.stats section {
+  background: white;
+  border: 1px solid #eadfce;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 6px 18px #38281207;
+}
+.stats .metrics > div:first-child {
+  background: var(--green);
+  color: white;
+}
+.stats .metrics svg {
+  float: right;
+}
+.stats .metrics > div:nth-child(2) svg {
+  color: #ae6918;
+}
+.stats b {
+  display: block;
+  font-size: 28px;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.stats small {
+  display: block;
+  color: #6a645b;
+  font-size: 12px;
+}
+.stats section {
+  margin-top: 20px;
+  min-width: 0;
+}
+.stats .mheading {
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.stats h2 {
+  margin: 0;
+  font-size: 23px;
+}
+.stats nav {
+  display: flex;
+  background: #f8f3eb;
+  padding: 4px;
+  border-radius: 12px;
+  gap: 2px;
+}
+.stats nav a {
+  padding: 12px 15px;
+  border-radius: 10px;
+}
+.stats nav [aria-current] {
+  color: white;
+  background: var(--green);
+}
+.stats .totals,
+.stats .bars,
+.stats .dates {
+  display: flex;
+  justify-content: space-between;
+}
+.stats .totals {
+  justify-content: flex-start;
+  gap: 8%;
+  margin: 20px 0;
+  font-weight: 600;
+}
+.stats .totals svg {
+  display: inline;
+  vertical-align: middle;
+}
+.stats .totals > div + div {
+  color: #a54b20;
+}
+.stats .bars {
+  height: 145px;
+  background: repeating-linear-gradient(
+    to top,
+    #f1eee8 0 1px,
+    transparent 1px 25%
+  );
+  border-bottom: 1px solid #dbd2c5;
+}
+.stats .bars div {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 1%;
+  max-width: 100%;
+}
+.stats .bars i {
+  width: 39%;
+  max-width: 32px;
+  border-radius: 5px 5px 0 0;
+  background: #28644c;
+}
+.stats .bars i + i {
+  background: #c2693a;
+}
+.stats .dates {
+  padding-top: 6px;
+}
+.stats summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 14px 0;
+}
+.stats .ranks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stats table {
+  width: 100%;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.stats td,
+.stats th {
+  text-align: right;
+  padding: 12px 3px;
+  border-bottom: 1px solid #eee7da;
+  white-space: nowrap;
+}
+.stats th:first-child {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.stats th span {
+  display: inline-block;
+  color: var(--clay);
+  width: 21px;
+}
+.stats th small {
+  font-weight: 400;
+  margin-left: 21px;
+}
+@media (max-width: 760px) {
+  .stats .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stats .metrics > div:first-child {
+    grid-column: span 2;
+  }
+  .stats .metrics > div,
+  .stats section {
+    padding: 14px;
+  }
+  .stats .ranks {
+    display: block;
+  }
+  .stats nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .stats nav a {
+    flex: 1;
+    padding: 12px 2px;
+    text-align: center;
+  }
+  .stats .totals {
+    font-size: 12px;
+    gap: 5%;
+  }
+  .stats .dates small {
+    font-size: 10px;
+    text-align: center;
+  }
+  .stats .mbar img {
+    width: 120px;
+  }
+  .stats .mheading {
+    font-size: 13px;
+  }
+  .stats .metrics b {
+    font-size: 23px;
+  }
+  .stats h2 {
+    font-size: 21px;
+  }
+  .stats .metrics > div:first-child b {
+    display: inline;
+    margin-right: 10px;
+  }
+}

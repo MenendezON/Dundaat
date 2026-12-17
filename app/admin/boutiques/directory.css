@@ -1,0 +1,149 @@
+.partners svg {
+  display: inline;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.partners button,
+.partners a {
+  font-weight: 650;
+}
+.partners .primary {
+  border-radius: 12px;
+  color: white;
+  background: #a14c25;
+  padding: 12px 19px;
+}
+.partners .toolbar,
+.partners .line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.partners .toolbar {
+  margin: 28px 0 18px;
+}
+.partners .toolbar label,
+.partners input,
+.partners .fields select {
+  border: 1px solid #ded4c6;
+  padding: 12px;
+  border-radius: 12px;
+  background: white;
+  min-height: 46px;
+  width: 100%;
+}
+.partners .toolbar label {
+  max-width: 430px;
+  display: flex;
+  align-items: center;
+}
+.partners .toolbar input {
+  padding: 0;
+  border: 0;
+  min-height: 0;
+}
+.partners .cards,
+.partners .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+  gap: 18px;
+}
+.partner {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 6px 24px #48280008;
+  padding: 22px;
+  border: 1px solid #eadfce;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.partner i {
+  background: #f8edde;
+  color: #a14c25;
+  border-radius: 14px;
+  padding: 12px 9px 12px 14px;
+}
+.partner .line span {
+  background: #f3efe9;
+  color: #63584a;
+  border-radius: 22px;
+  padding: 5px 12px;
+  font-weight: bold;
+  font-size: 12px;
+}
+.partner .line .live {
+  background: #e2f1e6;
+  color: #21573a;
+}
+.partner .line span:before {
+  content: "● ";
+  font-size: 10px;
+}
+.partner p {
+  margin: 9px 0 4px;
+}
+.partner small {
+  font-size: 13px;
+  color: #746653;
+}
+.partner .team {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-block: 1px solid #eee6da;
+  margin: 20px 0 6px;
+  padding: 14px 0;
+}
+.partner .team svg:last-child {
+  float: right;
+}
+.partner .accent,
+.partner a {
+  color: #984822;
+}
+.partner.sheet {
+  max-width: 760px;
+  margin: auto;
+}
+.partner.sheet label {
+  font-weight: bold;
+}
+.partner.sheet input,
+.partner.sheet select {
+  margin-top: 6px;
+  font-weight: 400;
+}
+.partner.sheet .fields {
+  margin: 18px 0;
+}
+.partner.sheet .primary {
+  display: block;
+  margin: 16px 0;
+}
+.partner .member {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee6da;
+}
+@media (max-width: 600px) {
+  .partners .mbar img {
+    width: 116px;
+  }
+  .partners .mbar a {
+    font-size: 11px;
+  }
+  .partners .toolbar select,
+  .partners .primary {
+    width: 100%;
+  }
+  .partners .mwrap {
+    padding-top: 20px;
+  }
+  .partners .toolbar {
+    margin: 12px 0;
+  }
+  .partner {
+    padding: 17px;
+  }
+}

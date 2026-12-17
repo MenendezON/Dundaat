@@ -1,0 +1,127 @@
+.reach header {
+  flex-wrap: nowrap;
+}
+.reach header img {
+  max-width: 55vw;
+}
+.reach a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 600;
+  margin: 0;
+  font-size: 14px;
+}
+.reach .welcome {
+  background: var(--green);
+  color: white;
+  border-radius: 22px;
+  padding: clamp(20px, 4vw, 42px);
+}
+.reach h1 {
+  font-size: clamp(29px, 7vw, 48px);
+  color: #fffcf6;
+}
+.reach h2 {
+  font-size: clamp(24px, 3vw, 30px);
+}
+.reach p {
+  margin-top: 10px;
+  line-height: 1.55;
+}
+.reach .columns,
+.reach .guides {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.reach .columns {
+  margin-top: 24px;
+}
+.reach form,
+.reach .guides > div {
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: 20px;
+  border: 1px solid #decfbf;
+  background: white;
+  min-width: 0;
+}
+.reach .guides > div {
+  background: var(--sand);
+  border: 0;
+}
+.reach .guides h2 {
+  margin-top: 12px;
+}
+.reach .guides svg {
+  color: var(--clay);
+}
+.reach .guides a {
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.reach label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 18px;
+  color: var(--green);
+}
+.reach input,
+.reach select,
+.reach textarea {
+  display: block;
+  width: 100%;
+  font-weight: 400;
+  font-size: 16px;
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid #b9aa9b;
+  border-radius: 12px;
+  color: #2b2b2b;
+  background: #fffcf6;
+}
+.reach textarea::placeholder {
+  color: #71665e;
+}
+.reach small {
+  justify-content: end;
+}
+.reach form p {
+  font-size: 14px;
+  color: #62584c;
+}
+.reach form [role="alert"] {
+  color: #962d16;
+}
+.reach .cta,
+.reach .send {
+  width: 100%;
+  margin-top: 12px;
+  justify-content: center;
+}
+.reach .send {
+  background: var(--green);
+  border-radius: 30px;
+  color: white;
+}
+.reach dialog button {
+  min-width: 44px;
+}
+.reach .draft {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--sand);
+  padding: 16px;
+  border-radius: 14px;
+}
+@media (min-width: 800px) {
+  .reach .columns {
+    grid-template-columns: 1.45fr 1fr;
+    align-items: start;
+    gap: 30px;
+  }
+}

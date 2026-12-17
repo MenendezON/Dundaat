@@ -1,0 +1,48 @@
+.paste .row {
+  flex-wrap: wrap;
+  margin: 0;
+  gap: 0 10px;
+}
+.paste label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+}
+.paste .row button {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--clay);
+}
+.paste textarea {
+  line-height: 1.55;
+  resize: vertical;
+}
+.paste textarea::placeholder {
+  color: #6d6256;
+}
+.paste dl {
+  margin: 15px 0;
+}
+.paste dl div {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  border-bottom: 1px solid #e6ddd3;
+  padding: 10px 0;
+  gap: 10px;
+  font-size: 15px;
+}
+.paste dd {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  color: var(--green);
+}
+.paste .caution {
+  background: var(--sand);
+  border-radius: 12px;
+  padding: 12px;
+}
+#extrait {
+  scroll-margin-top: 14px;
+}

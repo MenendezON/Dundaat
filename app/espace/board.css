@@ -1,0 +1,275 @@
+.board header,
+.board main {
+  max-width: 1050px;
+}
+.board header {
+  flex-wrap: nowrap;
+}
+.board header a,
+.board header form,
+.board header form button {
+  margin: 0;
+  padding: 0;
+  width: auto;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--green);
+  min-height: 44px;
+}
+.board header img {
+  max-width: 46vw;
+}
+.overview {
+  border-radius: 22px;
+  background: var(--green);
+  color: white;
+  padding: clamp(18px, 3vw, 34px);
+}
+.overview h1 {
+  color: #fffcf6;
+  font-size: clamp(30px, 5vw, 42px);
+  margin: 6px 0;
+}
+.overview p {
+  font-size: 13px;
+  color: #e6efe6;
+}
+.shopline,
+.numbers,
+.listhead,
+.metrics,
+.feedback,
+.listhead label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.shopline,
+.listhead,
+.feedback {
+  justify-content: space-between;
+}
+.board select,
+.listhead label {
+  font-size: 14px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1px solid #d8cdbf;
+  background: white;
+  color: var(--green);
+  max-width: 100%;
+}
+.numbers {
+  margin: 20px 0 12px;
+  gap: 24px;
+}
+.numbers div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 26px;
+  flex-wrap: wrap;
+}
+.numbers span {
+  font-size: 14px;
+  font-weight: 400;
+}
+.numbers svg {
+  color: #efbb61;
+}
+.shortcuts,
+.stockfilters {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  grid-template-columns: repeat(3, 1fr);
+}
+.shortcuts button,
+.stockfilters button {
+  padding: 12px 5px;
+  background: var(--sand);
+  border-radius: 16px;
+  font-size: 14px;
+}
+.shortcuts button:first-child {
+  background: var(--clay);
+  color: white;
+  font-size: 16px;
+}
+.shortcuts svg {
+  width: 19px;
+}
+.listhead {
+  margin-top: 30px;
+}
+.listhead label input {
+  width: 100%;
+}
+.stockfilters {
+  grid-template-columns: repeat(4, 1fr);
+}
+.stockfilters button {
+  flex-direction: column;
+  gap: 0;
+  background: white;
+  border: 1px solid #e1d6c7;
+  font-weight: 400;
+}
+.stockfilters strong {
+  font-size: 22px;
+  color: inherit;
+}
+.stockfilters [aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.board li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 78px 1fr 170px 136px;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2d9ce;
+}
+.board li img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.board li select {
+  font-weight: 600;
+  border: none;
+}
+.board .state0 {
+  background: #ddeddf;
+}
+.board .state1 {
+  background: #fae4ae;
+  color: #74430e;
+}
+.board .state2 {
+  background: #ede8e5;
+  color: #514640;
+}
+.metrics,
+.feedback,
+.resetDemo {
+  font-size: 14px;
+}
+.metrics svg {
+  width: 17px;
+  color: var(--green);
+}
+.feedback:not(:empty) {
+  position: sticky;
+  top: 8px;
+  border-radius: 12px;
+  background: #f5e7d3;
+  padding: 8px 14px;
+}
+.feedback button {
+  text-decoration: underline;
+}
+.resetDemo {
+  margin-top: 18px;
+}
+@media (max-width: 700px) {
+  .board header a,
+  .board header form button {
+    font-size: 12px;
+  }
+  .numbers div {
+    width: 44%;
+    gap: 4px;
+  }
+  .numbers span {
+    width: 100%;
+  }
+  .shortcuts {
+    grid-template-columns: 2fr 3fr;
+    gap: 7px;
+  }
+  .shortcuts button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .shortcuts button:first-child {
+    grid-column: span 2;
+  }
+  .listhead label {
+    width: 100%;
+  }
+  .stockfilters {
+    gap: 4px;
+  }
+  .stockfilters button {
+    font-size: clamp(11px, 3vw, 14px);
+    padding: 8px 1px;
+    border-radius: 12px;
+  }
+  .board li {
+    grid-template-columns: 64px 1fr auto;
+    gap: 6px 10px;
+  }
+  .board li img,
+  .board li > svg {
+    grid-row: span 2;
+  }
+  .identifier {
+    grid-column: span 2;
+    font-size: 15px;
+  }
+  .metrics {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .board li select {
+    font-size: 13px;
+    padding: 6px;
+  }
+}
+.board .manage,
+.manager .counts {
+  background: #f3e9dc;
+  border-radius: 12px;
+  padding: 9px;
+  font-size: 14px;
+}
+.manager .counts {
+  margin: 6px 0;
+}
+.manager label,
+.manager summary {
+  display: block;
+  font-weight: 600;
+  margin-top: 14px;
+  color: var(--green);
+  cursor: pointer;
+}
+.manager select,
+.manager input {
+  display: block;
+  width: 100%;
+  border: 1px solid #cdbda9;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.manager .cta {
+  width: 100%;
+  margin-top: 12px;
+}
+.manager .row button {
+  min-width: 44px;
+}
+.board li .manager .row h2 {
+  font-size: 24px;
+}
