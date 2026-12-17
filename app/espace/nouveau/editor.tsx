@@ -131,7 +131,16 @@ export default function Editor({
       else {
         const form = new FormData();
         for (const file of photos) form.append("photo", file, "photo.webp");
-        if (!(await submit(shop, details, form))) throw Error();
+        const result = await submit(shop, details, form);
+        if (result === "expired") {
+          await set(key, d);
+          modal.current?.close();
+          warn(
+            "Session expirée ou accès retiré. Brouillon enregistré ici. Reconnectez-vous avec le même compte puis reprenez l’envoi.",
+          );
+          return;
+        }
+        if (!result) throw Error();
       }
       modal.current?.close();
       finish(true);
@@ -166,7 +175,7 @@ export default function Editor({
         {done ? (
           <div className="sheet">
             <CheckCircle size={36} />
-            <h1>En attente de validation</h1>
+            <h1 role="status">Merci ! Votre fiche attend sa validation.</h1>
             <p>
               {d?.title}{" "}
               {demo
@@ -233,11 +242,16 @@ export default function Editor({
                 e.preventDefault();
                 const issue = validate(d, d.photos.length);
                 warn(issue);
+                if (!d.photos.length)
+                  e.currentTarget
+                    .querySelector<HTMLButtonElement>(".pick button")
+                    ?.focus();
                 if (!issue) modal.current?.showModal();
               }}
             >
               <fieldset disabled={!!busy}>
                 <div className="sheet">
+                  {error.startsWith("Ajoutez") && <p role="alert">{error}</p>}
                   <h2>Photos · {d.photos.length}/5</h2>
                   <p>
                     La première photo sert de couverture. Montrez aussi les
@@ -326,6 +340,8 @@ export default function Editor({
                       required
                       maxLength={90}
                       placeholder="Ex. Buffet en teck"
+                      pattern=".*\S.*\S.*"
+                      title="Saisissez au moins deux caractères."
                       value={d.title}
                       onChange={(e) => patch({ title: e.target.value })}
                     />
@@ -361,7 +377,8 @@ export default function Editor({
                       required
                       inputMode="numeric"
                       placeholder="45 000"
-                      pattern="[0-9 ]+"
+                      pattern="[1-9][0-9]{0,8}"
+                      title="Indiquez un prix positif en FCFA, sans virgule."
                       value={d.price}
                       onChange={(e) =>
                         patch({
@@ -395,6 +412,8 @@ export default function Editor({
                       required
                       placeholder="80 × 45 × 90"
                       maxLength={60}
+                      pattern=".*[1-9].*"
+                      title="Indiquez les dimensions en centimètres."
                       value={d.size}
                       onChange={(e) => patch({ size: e.target.value })}
                     />
@@ -417,6 +436,13 @@ export default function Editor({
                         required
                         maxLength={500}
                         placeholder="Ex. Rayure sur le côté gauche"
+                        onInput={(e) =>
+                          e.currentTarget.setCustomValidity(
+                            e.currentTarget.value.trim()
+                              ? ""
+                              : "Décrivez le défaut.",
+                          )
+                        }
                         value={d.marks}
                         onChange={(e) => patch({ marks: e.target.value })}
                       />
@@ -434,7 +460,12 @@ export default function Editor({
                     </label>
                   )}
                 </div>
-                <p role="alert">{error}</p>
+                <p role="alert">{!error.startsWith("Ajoutez") && error}</p>
+                {error.startsWith("Session") && (
+                  <a href="/connexion" target="_blank" rel="noreferrer">
+                    Se reconnecter dans un autre onglet
+                  </a>
+                )}
                 <button className="cta" type="submit">
                   <Eye size={19} />
                   Vérifier la fiche

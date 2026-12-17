@@ -14,10 +14,10 @@ export default async function Page({
   const db = await client();
   if (!db) redirect("/connexion");
   const shops = await access(db);
-  if (!shops.length) redirect("/connexion");
+  if (!shops.length) redirect("/connexion?erreur=acces");
   const { boutique } = await searchParams;
   const shop = boutique ? shops.find((s) => s.id === boutique) : shops[0];
-  if (!shop) notFound();
+  if (!shop) redirect("/connexion?erreur=acces");
   const rows: Row[] = [];
   for (let start = 0; ; start += 250) {
     const { data, error } = await db

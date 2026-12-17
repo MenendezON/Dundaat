@@ -159,11 +159,23 @@ export default function Catalog({
         cards(results)
       ) : (
         <div className="empty">
-          <h2>Aucun article trouvé</h2>
-          <p>Essayez un autre mot ou élargissez vos critères.</p>
-          <button onClick={() => router.push("/catalogue?statut=Tous")}>
-            Voir tous les articles
-          </button>
+          {!items.length ? (
+            <>
+              <h2>Les arrivages se préparent</h2>
+              <p>Vous cherchez un article précis ?</p>
+              <button onClick={() => router.push("/contact")}>
+                Contacter Dundaat
+              </button>
+            </>
+          ) : (
+            <>
+              <h2>Aucun article trouvé</h2>
+              <p>Essayez « fauteuil » ou « miroir », ou retirez un filtre.</p>
+              <button onClick={() => router.push("/catalogue?statut=Tous")}>
+                Voir tous les articles
+              </button>
+            </>
+          )}
         </div>
       )}
       <dialog className="panel" ref={dialog} aria-label="Filtres">

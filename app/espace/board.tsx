@@ -335,7 +335,7 @@ export default function Board({
           {visible.map((i) => (
             <li key={i.id}>
               {i.image ? (
-                <img alt="" loading="lazy" src={i.image} />
+                <img alt={i.titre} loading="lazy" src={i.image} />
               ) : (
                 <Package />
               )}

@@ -51,19 +51,20 @@ export default function Review({ demo, rows }: { demo: boolean; rows: Row[] }) {
       const done = await get<Record<string, string>>("admin:samples");
       for (const i of items.slice(0, 5)) {
         const id = "sample" + i.id;
-        if (!done?.[id]) result.push({
-          id,
-          title: i.title,
-          shop: shops[i.shop].name,
-          category: i.type,
-          state: i.state,
-          size: i.size,
-          description: i.note,
-          marks: "",
-          sale: initial,
-          price: i.price,
-          photos: ["/demo/" + i.id + ".webp"],
-        });
+        if (!done?.[id])
+          result.push({
+            id,
+            title: i.title,
+            shop: shops[i.shop].name,
+            category: i.type,
+            state: i.state,
+            size: i.size,
+            description: i.note,
+            marks: "",
+            sale: initial,
+            price: i.price,
+            photos: ["/demo/" + i.id + ".webp"],
+          });
       }
       if (active) {
         set(result);
@@ -163,7 +164,7 @@ export default function Review({ demo, rows }: { demo: boolean; rows: Row[] }) {
                     ?.scrollIntoView({ block: "nearest" });
                 }}
               >
-                <img src={r.photos[0]} alt="" />
+                <img src={r.photos[0]} alt={r.title} />
                 <span>
                   {r.title}
                   <small>{r.shop}</small>

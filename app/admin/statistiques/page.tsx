@@ -74,7 +74,7 @@ export default async function Page({
     const db = await client();
     if (!db || !(await db.auth.getUser()).data.user) redirect("/connexion");
     const { data, error } = await db.rpc("statistiques", { jours: days });
-    if (error?.message === "Accès refusé") notFound();
+    if (error?.message === "Accès refusé") redirect("/connexion?erreur=admin");
     if (error) throw Error("Statistiques indisponibles");
     s = data;
   }

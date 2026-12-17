@@ -1,8 +1,19 @@
+import { site } from "./app/site";
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 
 // Le rendu serveur ne peut pas enregistrer les cookies renouvelés.
 export async function proxy(request: NextRequest) {
+  if (
+    process.env.NODE_ENV === "production" &&
+    request.headers.get("x-forwarded-proto") === "http"
+  )
+    return NextResponse.redirect(
+      new URL(request.nextUrl.pathname + request.nextUrl.search, site),
+      308,
+    );
+  if (!/^\/(admin|espace|connexion)(\/|$)/.test(request.nextUrl.pathname))
+    return NextResponse.next();
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;
   if (
@@ -33,5 +44,5 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 export const config = {
-  matcher: ["/connexion", "/espace/:path*", "/admin/:path*"],
+  matcher: ["/:path*"],
 };

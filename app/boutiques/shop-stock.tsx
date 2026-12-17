@@ -22,6 +22,7 @@ export function ShopGrid() {
               {available.slice(0, 3).map((i) => (
                 <img
                   key={i.id}
+                  loading="lazy"
                   alt={i.title}
                   src={i.photos?.[0] ?? "/demo/" + i.id + ".webp"}
                 />
@@ -66,7 +67,7 @@ export function ShopStock({ id }: { id: number }) {
               className="tile"
               src={i.photos?.[0] ?? "/demo/" + i.id + ".webp"}
               loading="lazy"
-              alt=""
+              alt={i.title}
             />
             <b>
               {demoSales[i.id]?.mode === "set" ? "Dès " : ""}

@@ -1,4 +1,5 @@
 "use client";
+import { accepted } from "../../preferences";
 import Chat from "../../chat";
 import { useData } from "../../use-inventory";
 import { useState, useRef, useEffect } from "react";
@@ -49,7 +50,7 @@ export default function Product({
   const i = live.find((it) => it.id === original.id)!;
   const sale = demoSales[i.id];
   function track(action: string) {
-    if (version)
+    if (version && accepted())
       void fetch("/api/evenement", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -58,7 +59,16 @@ export default function Product({
       }).catch(() => {});
   }
   useEffect(() => {
-    track("vue");
+    let counted = false;
+    const view = () => {
+      if (!counted && accepted()) {
+        track("vue");
+        counted = true;
+      }
+    };
+    view();
+    window.addEventListener("du-consent", view);
+    return () => window.removeEventListener("du-consent", view);
   }, [i.id]);
   const [choice, pick] = useState(-1),
     [quantity, count] = useState(sale?.min || 1);

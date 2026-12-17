@@ -18,7 +18,8 @@ export default async function Page({
   if (!demo) {
     const db = await client();
     if (!db || !(await db.auth.getUser()).data.user) redirect("/connexion");
-    if ((await db.rpc("est_admin")).data !== true) notFound();
+    if ((await db.rpc("est_admin")).data !== true)
+      redirect("/connexion?erreur=admin");
     const { data, error } = await db
       .from("articles")
       .select(

@@ -35,7 +35,10 @@ export default async function Page({
       </header>
       <main>
         <div className="authimage">
-          <img src="/demo/0.webp" alt="" />
+          <img
+            src="/demo/0.webp"
+            alt="Salon meublé avec une table basse en bois"
+          />
           <span>
             <LockKeyhole size={16} />
             Accès sur invitation
@@ -44,9 +47,11 @@ export default async function Page({
         <div className="authbox">
           {erreur && (
             <p role="alert">
-              {erreur === "acces"
-                ? "Aucun accès actif pour ce compte."
-                : "Lien invalide ou expiré. Demandez un nouveau lien et ouvrez-le dans ce navigateur."}
+              {erreur === "admin"
+                ? "Cette page est réservée aux administrateurs. Revenez à l’accueil ou utilisez un compte autorisé."
+                : erreur === "acces"
+                  ? "Connectez-vous avec un compte rattaché à cette boutique. Si votre accès a été retiré, contactez Dundaat."
+                  : "Lien invalide ou expiré. Demandez un nouveau lien et ouvrez-le dans ce navigateur."}
             </p>
           )}
           {memberships === null ? (

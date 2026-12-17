@@ -11,6 +11,14 @@ export default function Login({ enabled }: { enabled: boolean }) {
   const verify = !!state.email;
   return (
     <form action={submit} aria-busy={pending}>
+      <input
+        type="text"
+        hidden
+        aria-hidden="true"
+        tabIndex={-1}
+        autoComplete="off"
+        name="website"
+      />
       <h1>{verify ? "Vérifiez vos e-mails" : "Espace boutique"}</h1>
       {verify ? (
         <>

@@ -13,10 +13,8 @@ import {
 } from "lucide-react";
 import "./chat.css";
 
-const phone = (process.env.NEXT_PUBLIC_WHATSAPP || "")
-  .replace(/[\s().-]/g, "")
-  .replace(/^(?:\+221|00221|221)/, "");
-const recipient = /^7\d{8}$/.test(phone) ? "https://wa.me/221" + phone : "";
+import { contactNumber } from "./phone";
+const recipient = contactNumber() ? "https://wa.me/" + contactNumber() : "";
 const topics = [
   [
     Sofa,
@@ -85,7 +83,7 @@ export default function Chat({ product }: { product?: Product }) {
           >
             <div className="dc-box">
               <div className="dc-top">
-                <img src="/icone.svg" width="46" height="46" alt="" />
+                <img src="/icone.svg" width="46" height="46" alt="Dundaat" />
                 <div>
                   <b>Dundaat</b>
                   <span>Service client</span>
@@ -104,7 +102,7 @@ export default function Chat({ product }: { product?: Product }) {
                 </div>
                 {product && (
                   <div className="dc-item">
-                    <img src={product.photo} alt="" />
+                    <img src={product.photo} alt={product.title} />
                     <div>
                       {product.title}
                       <b>{product.price}</b>

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Chat from "./chat";
 import { useData } from "./use-inventory";
 import { useState, useEffect } from "react";
@@ -104,7 +105,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
                 height="305"
                 src={i.photos?.[0] ?? "/demo/" + i.id + ".webp"}
                 loading="lazy"
-                alt=""
+                alt={i.title}
               />
               <b>
                 {demoSales[i.id]?.mode === "set" ? "Dès " : ""}
@@ -242,7 +243,15 @@ export default function Storefront({ filters }: { filters?: Filters }) {
         ) : (
           <>
             <section className="hero">
-              <img src="/demo/0.webp" alt="" fetchPriority="high" />
+              <Image
+                width={1254}
+                height={625}
+                sizes="(max-width: 900px) 92vw, 850px"
+                loading="eager"
+                src="/demo/0.webp"
+                alt="Salon ensoleillé avec canapé en bois et table basse ronde"
+                fetchPriority="high"
+              />
               <div>
                 <h1>
                   Rien n'est fini,
@@ -250,8 +259,14 @@ export default function Storefront({ filters }: { filters?: Filters }) {
                   <em>tout recommence ici.</em>
                 </h1>
                 <p>Bien meubler sa maison, sans se ruiner.</p>
-                <button className="cta" onClick={() => show(all)}>
-                  Explorer les articles <ArrowRight size={19} />
+                <button
+                  className="cta"
+                  onClick={() =>
+                    items.length ? show(all) : router.push("/contact")
+                  }
+                >
+                  {items.length ? "Explorer les articles" : "Nous contacter"}{" "}
+                  <ArrowRight size={19} />
                 </button>
               </div>
             </section>
@@ -289,12 +304,14 @@ export default function Storefront({ filters }: { filters?: Filters }) {
                 <p role="status">
                   {mode === favorites
                     ? "Touchez le cœur d’un article pour le retrouver ici."
-                    : "Aucun résultat. Essayez un autre mot ou un quartier."}
+                    : !items.length
+                      ? "Les premiers arrivages sont en préparation. Revenez bientôt pour découvrir les nouveautés."
+                      : "Aucun résultat. Essayez un autre mot ou un quartier."}
                 </p>
               )}
               {cards(results)}
             </section>
-            {mode === recent && (
+            {mode === recent && bargains.length > 0 && (
               <section>
                 <div className="row">
                   <h2>Bons plans</h2>
@@ -307,6 +324,9 @@ export default function Storefront({ filters }: { filters?: Filters }) {
               </section>
             )}
             <section id="boutiques">
+              {!shops.length && (
+                <p>Les adresses des boutiques seront bientôt disponibles.</p>
+              )}
               <h2>Boutiques partenaires</h2>
               <div className="grid gap-3 md:grid-cols-3 mt-5">
                 {shops.map((s) => (

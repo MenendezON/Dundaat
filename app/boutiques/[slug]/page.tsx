@@ -1,3 +1,4 @@
+import { seo } from "../../site";
 import { catalogue } from "../../public-data";
 import { Provider } from "../../use-inventory";
 export const dynamic = "force-dynamic";
@@ -17,14 +18,11 @@ async function findShop({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const s = await findShop(props);
-  return {
-    title: s.name + " à " + s.area + " | Dundaat",
-    description:
-      "Meubles et déco de seconde main à Dakar · " +
-      s.landmark +
-      " · " +
-      s.hours,
-  };
+  return seo(
+    s.name + " à " + s.area + " | Dundaat",
+    "Meubles et déco de seconde main à Dakar · " + s.landmark + " · " + s.hours,
+    "/boutiques/" + s.slug,
+  );
 }
 export default async function Page(props: Props) {
   const s = await findShop(props);

@@ -2,9 +2,12 @@ import { catalogue } from "../public-data";
 import { Provider } from "../use-inventory";
 export const dynamic = "force-dynamic";
 import Storefront from "../storefront";
-export const metadata = {
-  title: "Catalogue | Dundaat – Meubles et déco de seconde main à Dakar",
-};
+import { seo } from "../site";
+export const metadata = seo(
+  "Meubles et décoration d’occasion à Dakar | Dundaat",
+  "Filtrez les articles par prix en FCFA, état et quartier. Vérifiez leur disponibilité et contactez directement la boutique.",
+  "/catalogue",
+);
 export default async function Page({
   searchParams,
 }: {

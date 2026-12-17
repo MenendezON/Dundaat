@@ -1,3 +1,4 @@
+import { contactNumber } from "../phone";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Store, CircleHelp } from "lucide-react";
 import ContactForm from "./contact-form";
@@ -19,8 +20,7 @@ export const metadata = {
   },
 };
 export default function Contact() {
-  const phone = (process.env.NEXT_PUBLIC_WHATSAPP || "").replace(/\s/g, "");
-  const number = /^\+2217\d{8}$/.test(phone) ? phone.slice(1) : "";
+  const number = contactNumber();
   return (
     <div className="reach">
       {!number && (

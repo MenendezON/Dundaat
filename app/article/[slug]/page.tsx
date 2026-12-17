@@ -1,3 +1,4 @@
+import { site } from "../../site";
 import { catalogue } from "../../public-data";
 import { Provider } from "../../use-inventory";
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ async function resolve({ params }: Props) {
   const { items, shops } = await catalogue();
   const item = items.find((i) => articlePath(i) === "/article/" + slug);
   if (!item) notFound();
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = site;
   const url = new URL(articlePath(item), base).href;
   const image = new URL(item.photos?.[0] ?? "/demo/" + item.id + ".webp", base)
     .href;

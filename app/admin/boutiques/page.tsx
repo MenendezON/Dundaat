@@ -17,7 +17,8 @@ export default async function Page({
   if (demo) return <Directory demo initial={[]} />;
   const db = await client();
   if (!db || !(await db.auth.getUser()).data.user) redirect("/connexion");
-  if ((await db.rpc("est_admin")).data !== true) notFound();
+  if ((await db.rpc("est_admin")).data !== true)
+    redirect("/connexion?erreur=admin");
   const { data, error } = await db.rpc("partenaires");
   if (error) throw Error("Liste indisponible");
   return <Directory initial={data} />;

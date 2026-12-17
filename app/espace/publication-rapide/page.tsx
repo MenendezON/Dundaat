@@ -30,9 +30,9 @@ export default async function Page({
   const db = await client();
   if (!db) redirect("/connexion");
   const list = await access(db);
-  if (!list.length) redirect("/connexion");
+  if (!list.length) redirect("/connexion?erreur=acces");
   const shop = boutique ? list.find((s) => s.id === boutique) : list[0];
-  if (!shop) notFound();
+  if (!shop) redirect("/connexion?erreur=acces");
   const {
     data: { user },
   } = await db.auth.getUser();

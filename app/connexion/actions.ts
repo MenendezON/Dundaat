@@ -1,4 +1,6 @@
 "use server";
+import { site } from "../site";
+import { limited } from "../limit";
 import { client, access } from "./server";
 import { redirect } from "next/navigation";
 
@@ -17,6 +19,15 @@ export async function login(
   };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254)
     return { email: "", error: "Vérifiez votre adresse e-mail." };
+  if (
+    fields.get("website") ||
+    (await limited("login", 25, 60000)) ||
+    (await limited(verify ? "check" : "request", verify ? 8 : 3, 300000, email))
+  )
+    return {
+      ...retry,
+      error: "Trop de demandes. Réessayez dans quelques minutes.",
+    };
   try {
     const db = await client(true);
     if (!db) return retry;
@@ -25,10 +36,7 @@ export async function login(
         email,
         options: {
           shouldCreateUser: false,
-          emailRedirectTo: new URL(
-            "/connexion/retour",
-            process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-          ).href,
+          emailRedirectTo: new URL("/connexion/retour", site).href,
         },
       });
       if (

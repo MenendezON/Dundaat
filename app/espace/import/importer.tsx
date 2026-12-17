@@ -211,7 +211,14 @@ export default function Importer({
         } else {
           const form = new FormData();
           photos.forEach((b) => form.append("photo", b, "photo.webp"));
-          if (!(await submit(shop, d, form))) throw Error();
+          const result = await submit(shop, d, form);
+          if (result === "expired") {
+            warn(
+              "Session expirée ou accès retiré. Reconnectez-vous avec le même compte pour reprendre cet import.",
+            );
+            break;
+          }
+          if (!result) throw Error();
         }
         next[i] = { ...r, sent: true, failed: "" };
         sent++;
@@ -335,6 +342,11 @@ export default function Importer({
         </fieldset>
         <p role="status">{progress || hint}</p>
         <p role="alert">{error}</p>
+        {error.startsWith("Session") && (
+          <a href="/connexion" target="_blank" rel="noreferrer">
+            Se reconnecter dans un autre onglet
+          </a>
+        )}
         {!!lines.length && (
           <>
             <h2>3. Vérifiez les fiches</h2>

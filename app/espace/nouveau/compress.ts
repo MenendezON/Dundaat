@@ -11,11 +11,11 @@ export async function compress(file: File) {
   canvas.height = Math.max(1, Math.round(img.height * ratio));
   canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
   img.close();
-  for (const quality of [0.84, 0.68, 0.48, 0.32]) {
+  for (const quality of [0.78, 0.64, 0.48, 0.32]) {
     const blob = await new Promise<Blob | null>((resolve) =>
       canvas.toBlob(resolve, "image/webp", quality),
     );
-    if (blob && blob.type === "image/webp" && blob.size <= 450000) return blob;
+    if (blob && blob.type === "image/webp" && blob.size <= 320000) return blob;
   }
   throw Error();
 }

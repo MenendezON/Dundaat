@@ -18,6 +18,7 @@ export default function ContactForm({ number }: { number: string }) {
   const [shop, setShop] = useState("");
   const [area, setArea] = useState("");
   const [feedback, setFeedback] = useState("");
+  const [tried, attempt] = useState(false);
   const partner = topic === 2;
   const message = [
     "Bonjour Dundaat,",
@@ -30,13 +31,18 @@ export default function ContactForm({ number }: { number: string }) {
   return (
     <>
       <form
+        noValidate
         autoComplete="off"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!text.trim() || (partner && (!shop.trim() || !area.trim()))) {
-            setFeedback(
-              "Merci de compléter les champs sans laisser uniquement des espaces.",
-            );
+          attempt(true);
+          const first = Array.from(
+            e.currentTarget.querySelectorAll<
+              HTMLInputElement | HTMLTextAreaElement
+            >("input,textarea"),
+          ).find((el) => !el.value.trim());
+          if (first) {
+            first.focus();
             return;
           }
           setFeedback("");
@@ -67,18 +73,28 @@ export default function ContactForm({ number }: { number: string }) {
               <input
                 required
                 maxLength={80}
+                aria-invalid={tried && !shop.trim()}
+                aria-describedby="issue-shop"
                 value={shop}
                 onChange={(e) => setShop(e.target.value)}
               />
+              <span className="du-invalid" id="issue-shop" role="alert">
+                {tried && !shop.trim() && "Indiquez le nom de votre boutique."}
+              </span>
             </label>
             <label>
               Quartier
               <input
                 required
                 maxLength={60}
+                aria-invalid={tried && !area.trim()}
+                aria-describedby="issue-area"
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
               />
+              <span className="du-invalid" id="issue-area" role="alert">
+                {tried && !area.trim() && "Précisez votre quartier."}
+              </span>
             </label>
           </>
         )}
@@ -88,10 +104,15 @@ export default function ContactForm({ number }: { number: string }) {
             required
             rows={4}
             maxLength={800}
+            aria-invalid={tried && !text.trim()}
+            aria-describedby="issue-text"
             value={text}
             placeholder={topics[topic][1]}
             onChange={(e) => setText(e.target.value)}
           />
+          <span className="du-invalid" id="issue-text" role="alert">
+            {tried && !text.trim() && "Écrivez votre message."}
+          </span>
         </label>
         <small>{text.length} / 800</small>
         <p>
@@ -141,7 +162,9 @@ export default function ContactForm({ number }: { number: string }) {
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(message);
-              setFeedback("Message copié.");
+              setFeedback(
+                "Message copié. Collez-le dans votre conversation WhatsApp.",
+              );
             } catch {
               setFeedback("Sélectionnez le texte ci-dessus pour le copier.");
             }
