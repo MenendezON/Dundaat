@@ -30,7 +30,12 @@ const deals = "Bons plans",
   all = "Tous les articles",
   favorites = "Favoris",
   recent = "Derniers arrivages";
-const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP || "";
+const whatsapp = (process.env.NEXT_PUBLIC_WHATSAPP || "")
+  .replace(/[\s().-]/g, "")
+  .replace(/^(?:\+221|00221|221)/, "");
+const whatsappHref = /^7\d{8}$/.test(whatsapp)
+  ? "https://wa.me/221" + whatsapp
+  : "";
 export default function Storefront({ filters }: { filters?: Filters }) {
   const { shops, sales: demoSales, version } = useData();
   const router = useRouter();
@@ -360,23 +365,24 @@ export default function Storefront({ filters }: { filters?: Filters }) {
           </footer>
         )}
       </main>
-      <button
-        className="wa"
-        aria-label="WhatsApp"
-        onClick={() => {
-          if (/^\+2217\d{8}$/.test(whatsapp))
-            window.open(
-              "https://wa.me/" + whatsapp.slice(1),
-              "_blank",
-              "noopener",
-            );
-          else {
-            modal.current?.showModal();
-          }
-        }}
-      >
-        <MessageCircle size={29} />
-      </button>
+      {whatsappHref ? (
+        <a
+          className="wa"
+          aria-label="WhatsApp"
+          href={whatsappHref}
+          rel="noreferrer"
+        >
+          <MessageCircle size={29} />
+        </a>
+      ) : (
+        <button
+          className="wa"
+          aria-label="WhatsApp"
+          onClick={() => modal.current?.showModal()}
+        >
+          <MessageCircle size={29} />
+        </button>
+      )}
       <dialog ref={modal} aria-label="Aperçu">
         <button
           className="heart"

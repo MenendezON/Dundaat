@@ -216,8 +216,10 @@ small {
 .heart[aria-pressed="true"] {
   color: var(--clay);
 }
-.wa,
-.wa:hover {
+.wa {
+  display: grid;
+  place-items: center;
+  z-index: 10;
   position: fixed;
   top: auto;
   bottom: 82px;
