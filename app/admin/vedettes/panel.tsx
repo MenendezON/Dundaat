@@ -12,11 +12,23 @@ export default function Panel({ rows, demo }: { rows: Row[]; demo: boolean }) {
     [busy, lock] = useState(false),
     [now, tick] = useState(0);
   useEffect(() => {
-    tick(Date.now());
+    const start = Date.now();
+    if (demo) {
+      const durations: Record<number, number> = { 1: 7, 2: 3, 3: 14, 8: 1, 9: 5, 16: 2 };
+      set(rows.map(row => durations[row.id] ? {
+        ...row,
+        promo: {
+          sponsor: [1, 3, 9].includes(row.id),
+          fin: new Date(start + durations[row.id] * 86400000).toISOString()
+        }
+      } : row));
+    }
+    tick(start);
     const id = setInterval(() => tick(Date.now()), 10000);
     return () => clearInterval(id);
-  }, []);
+  }, [demo, rows]);
   const active = (r: Row) => !!now && Date.parse(r.promo?.fin || "") > now;
+  const visible = list.filter(r=>active(r)&&r.status==="Disponible");
   const filtered = list
     .filter((r) =>
       [r.title, r.shop, r.id]
@@ -83,6 +95,24 @@ export default function Panel({ rows, demo }: { rows: Row[]; demo: boolean }) {
         Pour une prestation payante, sélectionnez « Sponsorisé » après accord
         avec la boutique. Aucun paiement automatique.
       </p>
+      {demo && now > 0 && (
+        <section aria-label="Aperçu des vedettes">
+          <h2>Aperçu côté acheteur</h2>
+          <p>{list.length} articles fictifs · {new Set(list.map(r=>r.shop)).size} boutiques · {visible.length} en vedette</p>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {visible.map(r=>(
+              <div key={r.id}>
+                <img src={"/demo/"+r.id+".webp"} alt={r.title} className="tile"/>
+                <em className="spotlabel">★ {r.promo?.sponsor?"Sponsorisé":"En vedette"}</em>
+                <p>{r.title}</p>
+                <b>{formatPrice(r.price)}</b>
+                <small>{r.shop}</small>
+              </div>
+            ))}
+          </div>
+          {!visible.length&&<p>Aucune vedette disponible. Sélectionnez un article ci-dessous.</p>}
+        </section>
+      )}
       <input
         type="search"
         aria-label="Rechercher"
