@@ -227,6 +227,7 @@ const rows: [
 export const items = rows.map(
   ([title, price, type, shop, size, note, state, status = 0], i) => ({
     id: i + 1,
+    promo: undefined as { fin: string; sponsor: boolean } | undefined,
     publishedAt: undefined as string | undefined,
     title,
     price,

@@ -62,6 +62,9 @@ export default async function Page({
       )}
       <div className="mbar">
         <img src="/Dundaat.svg" width="155" alt="Dundaat" />
+        <a href={demo ? "/admin/vedettes?demo=1" : "/admin/vedettes"}>
+          ★ Articles en vedette
+        </a>
         <a href={demo ? "/admin/statistiques?demo=1" : "/admin/statistiques"}>
           Statistiques
         </a>

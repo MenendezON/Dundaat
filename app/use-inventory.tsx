@@ -116,7 +116,39 @@ export function useInventory() {
       window.removeEventListener("pageshow", refresh);
     };
   }, []);
-  return items.map((i) => {
+  const [now, tick] = useState(0);
+  useEffect(() => {
+    let timer: number | undefined;
+    function refresh() {
+      clearTimeout(timer);
+      const time = Date.now();
+      tick(time);
+      const next = Math.min(
+        ...items
+          .map((i) => Date.parse(i.promo?.fin || ""))
+          .filter((t) => t > time),
+      );
+      if (Number.isFinite(next))
+        timer = window.setTimeout(
+          refresh,
+          Math.min(2147483647, next - time + 5),
+        );
+    }
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [items]);
+  return items.map((item) => {
+    const i = {
+      ...item,
+      promo:
+        item.status === "Disponible" && Date.parse(item.promo?.fin || "") > now
+          ? item.promo
+          : undefined,
+    };
     const s = demoSales[i.id];
     if (!s) return { ...i, options: [] };
     const { options, status } = version

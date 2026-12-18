@@ -64,6 +64,11 @@ export function ShopStock({ id }: { id: number }) {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {available.map((i) => (
           <ArticleLink className="stocklink" href={articlePath(i)} key={i.id}>
+            {i.promo && (
+              <em className="spotlabel">
+                ★ {i.promo.sponsor ? "Sponsorisé" : "En vedette"}
+              </em>
+            )}
             <NewBadge date={i.publishedAt} overlay />
             <img
               className="tile"

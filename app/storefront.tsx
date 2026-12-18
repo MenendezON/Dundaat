@@ -86,10 +86,11 @@ export default function Storefront({ filters }: { filters?: Filters }) {
   }
   const items = useInventory();
   const available = items.filter((i) => i.status === "Disponible");
-  const bargains = available.filter((i) => i.price < 25000);
+  const featured = available.filter((i) => i.promo);
+  const bargains = available.filter((i) => !i.promo && i.price < 25000);
   const results =
     mode === recent
-      ? available.slice(0, 4)
+      ? available.filter((i) => !i.promo).slice(0, 4)
       : items.filter((i) => saved.includes(i.id));
   function cards(list: typeof items) {
     return (
@@ -115,6 +116,11 @@ export default function Storefront({ filters }: { filters?: Filters }) {
                 {price(i.price)}
               </b>
               <span className="block">{i.title}</span>
+              {i.promo && (
+                <em className="spotlabel">
+                  ★ {i.promo.sponsor ? "Sponsorisé" : "En vedette"}
+                </em>
+              )}
               {filters && (
                 <span className="text-sm text-stone-600">{i.state}</span>
               )}
@@ -294,7 +300,18 @@ export default function Storefront({ filters }: { filters?: Filters }) {
                 </button>
               ))}
             </div>
-            <section id="selection">
+            {mode === recent && featured.length > 0 && (
+              <section>
+                <div className="row">
+                  <h2>En vedette</h2>
+                </div>
+                {cards(featured)}
+              </section>
+            )}
+            <section
+              id="selection"
+              hidden={mode === recent && !!featured.length && !results.length}
+            >
               <div className="row">
                 <h2>
                   {mode}

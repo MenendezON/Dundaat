@@ -210,3 +210,49 @@
     gap: 12px;
   }
 }
+main.spot {
+  max-width: 730px;
+  padding: 24px 0;
+}
+.spot section {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+  margin: 14px 0;
+  border: 1px solid #e3d6c6;
+  overflow-wrap: anywhere;
+}
+.spot form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin-top: 14px;
+}
+.spot h1,
+.spot p {
+  margin: 12px 0;
+}
+.spot input,
+.spot select {
+  display: block;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #b7ab9c;
+  font-size: 16px;
+  background: white;
+  width: 100%;
+}
+.spot button {
+  background: #984420;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+.spot [role="status"]:not(:empty) {
+  position: sticky;
+  top: 0;
+  background: #1f4d3a;
+  color: white;
+  padding: 12px;
+}

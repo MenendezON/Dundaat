@@ -241,6 +241,11 @@ export default function Product({
           </div>
           <div className="details">
             <div className="flex flex-wrap gap-3 items-center text-sm">
+              {i.promo && (
+                <em className="spotlabel">
+                  ★ {i.promo.sponsor ? "Sponsorisé" : "En vedette"}
+                </em>
+              )}
               <NewBadge date={i.publishedAt} />
               <span className={available ? "stock" : "stock unavailable"}>
                 {i.status}
@@ -384,7 +389,8 @@ export default function Product({
                       key={a.id}
                       href={articlePath(a)}
                     >
-                      <NewBadge date={a.publishedAt} /> {a.title} · {formatPrice(a.price)} →
+                      <NewBadge date={a.publishedAt} /> {a.title} ·{" "}
+                      {formatPrice(a.price)} →
                     </Link>
                   ))}
               </>

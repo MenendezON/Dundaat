@@ -28,11 +28,32 @@ type Row = Omit<Item, "category" | "shop"> & {
   moves: Move[];
 };
 export const catalogue = cache(async (): Promise<Data> => {
-  if (!production) return {
-    items: items.map((item,index)=>({...item,publishedAt:new Date(Date.now()-(1+index*2)*86400000).toISOString()})),
-    shops, sales: demoSales, version: ""
-  };
-  const { data, error } = await backend().rpc("catalogue");
+  if (!production)
+    return {
+      items: items.map((item, index) => ({
+        ...item,
+        publishedAt: new Date(
+          Date.now() - (1 + index * 2) * 86400000,
+        ).toISOString(),
+      })),
+      shops,
+      sales: demoSales,
+      version: "",
+    };
+  const db = backend();
+  const [{ data, error }, spots] = await Promise.all([
+    db.rpc("catalogue"),
+    db
+      .from("vedettes")
+      .select("numero,fin,sponsor")
+      .gt("fin", new Date().toISOString()),
+  ]);
+  const placements = new Map(
+    (spots.data || []).map((v) => [
+      Number(v.numero),
+      { fin: v.fin as string, sponsor: v.sponsor as boolean },
+    ]),
+  );
   if (error || !data) throw Error("Catalogue indisponible");
   const sales: Record<number, Sale> = {};
   const locations = new Map<string, number>(
@@ -46,6 +67,7 @@ export const catalogue = cache(async (): Promise<Data> => {
     }
     return {
       ...item,
+      promo: placements.get(item.id),
       category: categories.Meubles.includes(item.type)
         ? "Meubles"
         : "Décoration",
