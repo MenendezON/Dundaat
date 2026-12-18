@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { MapPin, LocateFixed, Clock } from "lucide-react";
 import type { Map as CityMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import "leaflet/dist/leaflet.css";
 
 const days = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 const slots = Array.from(
@@ -208,6 +209,10 @@ export function Location({
   const [hint, tell] = useState("");
   const [locating, wait] = useState(false);
   const div = useRef<HTMLDivElement>(null);
+  const [flat, light] = useState(false);
+  const simple = useRef<import("leaflet").Map | null>(null);
+  const dot = useRef<import("leaflet").CircleMarker | null>(null);
+  const [near, mark] = useState<[number, number] | null>(null);
   const map = useRef<CityMap | null>(null);
   const pin = useRef<Marker | null>(null);
   const target = useRef(false);
@@ -219,6 +224,11 @@ export function Location({
     wait(false);
     current.current = next;
     set(next);
+    if (simple.current && dot.current) {
+      if (valid(next))
+        dot.current.setLatLng([+next[0], +next[1]]).addTo(simple.current);
+      else dot.current.remove();
+    }
     if (valid(next)) {
       pin.current?.setLngLat([+next[1], +next[0]]);
       if (map.current) pin.current?.addTo(map.current);
@@ -250,6 +260,7 @@ export function Location({
       ({ coords: p }) => {
         if (id !== locateId.current) return;
         place(p.latitude, p.longitude);
+        simple.current?.setView([p.latitude, p.longitude], 17);
         map.current?.jumpTo({ center: [p.longitude, p.latitude], zoom: 17 });
         tell(
           "Précision estimée à " +
@@ -285,7 +296,76 @@ export function Location({
         );
     };
     report("Chargement de la carte…");
-    const timer = setTimeout(unavailable, 15000);
+    if (flat) {
+      let failed = false;
+      const timer = setTimeout(unavailable, 15000);
+      import("leaflet")
+        .then((L) => {
+          if (closed || !div.current) return;
+          const p = current.current;
+          const m = L.map(div.current, { scrollWheelZoom: false }).setView(
+            valid(p) ? [+p[0], +p[1]] : [14.71, -17.46],
+            valid(p) ? 16 : 12,
+          );
+          simple.current = m;
+          L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution:
+              '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          })
+            .on("tileerror", () => {
+              failed = true;
+              unavailable();
+            })
+            .on("load", () => {
+              clearTimeout(timer);
+              if (!closed && !failed) report("");
+            })
+            .addTo(m);
+          const shop = L.circleMarker([0, 0], {
+            radius: 10,
+            color: "white",
+            weight: 3,
+            fillColor: "#1f4d3a",
+            fillOpacity: 1,
+            interactive: false,
+          });
+          dot.current = shop;
+          if (valid(p)) shop.setLatLng([+p[0], +p[1]]).addTo(m);
+          const ref = L.circleMarker([0, 0], {
+            radius: 8,
+            color: "white",
+            weight: 3,
+            fillColor: "#ad4e1f",
+            fillOpacity: 1,
+            interactive: false,
+          });
+          if (near) ref.setLatLng(near).addTo(m);
+          m.on("click", (e) => {
+            if (!target.current) {
+              place(e.latlng.lat, e.latlng.lng);
+              return;
+            }
+            ref.setLatLng(e.latlng).addTo(m);
+            mark([e.latlng.lat, e.latlng.lng]);
+            tell(
+              "Repère orange sélectionné. Indiquez son nom ci-dessous pour les clients.",
+            );
+          });
+        })
+        .catch(unavailable);
+      return () => {
+        closed = true;
+        clearTimeout(timer);
+        simple.current?.remove();
+        simple.current = null;
+        dot.current = null;
+      };
+    }
+    const fallback = () => {
+      if (!closed) light(true);
+    };
+    const timer = setTimeout(fallback, 15000);
     import("maplibre-gl")
       .then((L) => {
         if (closed || !div.current) return;
@@ -315,7 +395,10 @@ export function Location({
           clearTimeout(timer);
           if (!closed) report("");
         });
-        m.on("error", unavailable);
+        m.on("error", (e) => {
+          if (!m.getStyle()?.layers?.length) fallback();
+          else unavailable();
+        });
         m.on("click", (e) => {
           if (!target.current) {
             place(e.lngLat.lat, e.lngLat.lng);
@@ -349,7 +432,7 @@ export function Location({
           );
         });
       })
-      .catch(unavailable);
+      .catch(fallback);
     return () => {
       closed = true;
       clearTimeout(timer);
@@ -358,7 +441,18 @@ export function Location({
       map.current?.remove();
       map.current = null;
     };
-  }, [shown]);
+  }, [shown, flat]);
+  const distance =
+    near && valid(coords)
+      ? Math.round(
+          Math.hypot(
+            (near[0] - Number(coords[0])) * 111320,
+            (near[1] - Number(coords[1])) *
+              111320 *
+              Math.cos((near[0] * Math.PI) / 180),
+          ) / 5,
+        ) * 5
+      : null;
   return (
     <div className="du-part">
       <h3>
@@ -404,14 +498,54 @@ export function Location({
           </div>
           <p>
             {mode
-              ? "Touchez le nom d’un lieu proche, par exemple une école. La position de la boutique reste inchangée."
-              : "Touchez l’entrée de la boutique sur la carte. Déplacez la pastille pour ajuster."}
+              ? flat
+                ? "Touchez le repère sur la carte puis indiquez son nom. Le point vert reste la boutique."
+                : "Touchez le nom d’un lieu proche, par exemple une école. La position de la boutique reste inchangée."
+              : flat
+                ? "Carte 2D · Touchez l’entrée de la boutique pour placer le point vert."
+                : "Touchez l’entrée de la boutique sur la carte. Déplacez la pastille pour ajuster."}
           </p>
-          <div className="du-map" ref={div} aria-label="Carte de Dakar" />
+          <div
+            key={flat ? "simple" : "vector"}
+            className="du-map"
+            ref={div}
+            aria-label="Carte de Dakar"
+          />
           <div role="status">{status}</div>
+          {!flat && (
+            <button type="button" onClick={() => light(true)}>
+              Utiliser la carte 2D
+            </button>
+          )}
         </>
       )}
       <div role="status">{hint}</div>
+      {flat && distance !== null && (
+        <div className="du-summary">
+          À vol d’oiseau, le repère est à{" "}
+          {distance < 10 ? "moins de 10" : "environ " + distance} m de la
+          boutique.
+          <button
+            type="button"
+            onClick={() => {
+              const prefix =
+                distance < 10 ? "Près de " : "À environ " + distance + " m de ";
+              write(
+                prefix +
+                  name
+                    .replace(/^(Près de |À environ [0-9]+ m de )/, "")
+                    .slice(0, 150 - prefix.length),
+              );
+              div.current
+                ?.closest("form")
+                ?.querySelector<HTMLInputElement>('[name="repere"]')
+                ?.focus();
+            }}
+          >
+            Ajouter la distance au texte
+          </button>
+        </div>
+      )}
       <label>
         Point de repère
         <input
@@ -447,6 +581,8 @@ export function Location({
                 )
               }
               onBlur={() => {
+                if (valid(coords))
+                  simple.current?.panTo([+coords[0], +coords[1]]);
                 if (valid(coords)) map.current?.panTo([+coords[1], +coords[0]]);
               }}
             />
