@@ -18,6 +18,7 @@ async function findShop({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const s = await findShop(props);
+  if (s.example) return {title:s.name+" | Dundaat", description:"Boutique fictive de démonstration. Aucun retrait possible.",robots:{index:false,follow:false}};
   return seo(
     s.name + " à " + s.area + " | Dundaat",
     "Meubles et déco de seconde main à Dakar · " + s.landmark + " · " + s.hours,
@@ -28,7 +29,7 @@ export default async function Page(props: Props) {
   const s = await findShop(props);
   const { shops } = await catalogue();
   const id = shops.indexOf(s);
-  const images = production
+  const images = production && !s.example
     ? (await backend().rpc("visuels_boutique", { adresse: s.slug })).data
     : null;
   const data = {
@@ -46,12 +47,12 @@ export default async function Page(props: Props) {
   };
   return (
     <Provider data={await catalogue()}>
-      <script
+      {!s.example && <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(data).replace(/</g, "\\u003c"),
         }}
-      />
+      />}
       <Link className="back" href="/boutiques">
         <ArrowLeft size={18} />
         Toutes les boutiques
@@ -90,12 +91,12 @@ export default async function Page(props: Props) {
           </p>
           <p>
             <Store />
-            Retrait en boutique · Paiement à la livraison
+            {s.example ? "Exemple · Articles fictifs hors vente" : "Retrait en boutique · Paiement à la livraison"}
           </p>
         </div>
-        <Contact id={id} />
+        {!s.example && <Contact id={id} />}
       </div>
-      <MapPanel id={id} />
+      {!s.example && <MapPanel id={id} />}
       <ShopStock id={id} />
     </Provider>
   );

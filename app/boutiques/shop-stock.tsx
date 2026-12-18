@@ -15,7 +15,7 @@ export function ShopGrid() {
     <div className="shopgrid">
       {shops.map((s, id) => {
         const available = items.filter(
-          (i) => i.shop === id && i.status === "Disponible",
+          (i) => i.shop === id && (s.example || i.status === "Disponible"),
         );
         return (
           <Link className="shopcard" key={s.slug} href={"/boutiques/" + s.slug}>
@@ -40,7 +40,7 @@ export function ShopGrid() {
                 {s.hours}
               </p>
               <strong>
-                {available.length} articles disponibles <ArrowRight />
+                {available.length} {s.example ? "articles fictifs" : "articles disponibles"} <ArrowRight />
               </strong>
             </div>
           </Link>
@@ -53,12 +53,12 @@ export function ShopStock({ id }: { id: number }) {
   const { shops, sales: demoSales } = useData();
   const s = shops[id];
   const available = useInventory().filter(
-    (i) => i.shop === id && i.status === "Disponible",
+    (i) => i.shop === id && (s.example || i.status === "Disponible"),
   );
   return (
     <>
       <div className="row">
-        <h2>{available.length} articles disponibles</h2>
+        <h2>{available.length} {s.example ? "articles fictifs" : "articles disponibles"}</h2>
         <Link href={url({ boutique: s.name })}>Filtrer</Link>
       </div>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">

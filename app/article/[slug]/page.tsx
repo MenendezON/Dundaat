@@ -33,6 +33,7 @@ export async function generateMetadata(props: Props) {
   const title = item.title + " – " + formatPrice(item.price) + " | Dundaat";
   return {
     title,
+    robots: item.example ? {index:false,follow:false} : undefined,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -73,12 +74,12 @@ export default async function Page(props: Props) {
   };
   return (
     <Provider data={await catalogue()}>
-      <script
+      {!item.example && <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
         }}
-      />
+      />}
       <Product
         key={item.id}
         item={item}

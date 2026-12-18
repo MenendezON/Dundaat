@@ -25,7 +25,7 @@ export default async function Page({
   return (
     <Panel
       demo={demo}
-      rows={data.items.map((i) => ({
+      rows={data.items.filter(i=>demo || !i.example).map((i) => ({
         id: i.id,
         title: i.title,
         status: i.status,

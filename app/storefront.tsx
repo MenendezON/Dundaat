@@ -87,10 +87,11 @@ export default function Storefront({ filters }: { filters?: Filters }) {
   const items = useInventory();
   const available = items.filter((i) => i.status === "Disponible");
   const featured = available.filter((i) => i.promo);
-  const bargains = available.filter((i) => !i.promo && i.price < 25000);
+  const samples = available.filter(i=>i.example && [1,2,3,8].includes(i.id));
+  const bargains = available.filter((i) => !i.example && !i.promo && i.price < 25000);
   const results =
     mode === recent
-      ? available.filter((i) => !i.promo).slice(0, 4)
+      ? available.filter((i) => !i.example && !i.promo).slice(0, 4)
       : items.filter((i) => saved.includes(i.id));
   function cards(list: typeof items) {
     return (
@@ -102,7 +103,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
 
               className="w-full text-left"
             >
-              <NewBadge date={i.publishedAt} overlay />
+              {i.example ? <time className="fresh overlay">Exemple</time> : <NewBadge date={i.publishedAt} overlay />}
               <img
                 className="tile"
                 width="305"
@@ -116,6 +117,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
                 {price(i.price)}
               </b>
               <span className="block">{i.title}</span>
+              {samples.some(s=>s.id===i.id) && <em className="spotlabel">{[1,3].includes(i.id)?"Exemple sponsorisé":"Exemple en vedette"}</em>}
               {i.promo && (
                 <em className="spotlabel">
                   ★ {i.promo.sponsor ? "Sponsorisé" : "En vedette"}
@@ -126,7 +128,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
               )}
               <small>
                 <MapPin size={14} />
-                {shops[i.shop].area} · {i.status}
+                {shops[i.shop].area} · {i.example ? "Hors vente" : i.status}
               </small>
             </ArticleLink>
             <button
@@ -310,7 +312,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
             )}
             <section
               id="selection"
-              hidden={mode === recent && !!featured.length && !results.length}
+              hidden={mode === recent && !!(featured.length || samples.length) && !results.length}
             >
               <div className="row">
                 <h2>
@@ -345,6 +347,12 @@ export default function Storefront({ filters }: { filters?: Filters }) {
                 {cards(bargains.slice(version ? 0 : 2, version ? 4 : 6))}
               </section>
             )}
+            {mode === recent && samples.length > 0 && <section>
+              <div className="row"><h2>En vedette · Exemples</h2>
+              <button onClick={()=>router.push("/catalogue?q=exemple&statut=Tous")}>Voir les 20 exemples <ArrowRight size={17}/></button></div>
+              <p className="mb-4">Articles fictifs, présentés à titre d’illustration. Aucune commande possible.</p>
+              {cards(samples)}
+            </section>}
             <section id="boutiques">
               {!shops.length && (
                 <p>Les adresses des boutiques seront bientôt disponibles.</p>

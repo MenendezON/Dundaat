@@ -2,6 +2,7 @@ export const shops = [
   {
     name: "Maison Naatal",
     slug: "maison-naatal",
+    example: true as boolean | undefined,
     phone: null as string | null,
     whatsapp: null as string | null,
     area: "Ouakam",
@@ -12,6 +13,7 @@ export const shops = [
   {
     name: "Le Grenier du Cap",
     slug: "le-grenier-du-cap",
+    example: true as boolean | undefined,
     phone: null as string | null,
     whatsapp: null as string | null,
     area: "Mermoz",
@@ -22,6 +24,7 @@ export const shops = [
   {
     name: "Atelier Baobab",
     slug: "atelier-baobab",
+    example: true as boolean | undefined,
     phone: null as string | null,
     whatsapp: null as string | null,
     area: "Grand Yoff",
@@ -227,6 +230,7 @@ const rows: [
 export const items = rows.map(
   ([title, price, type, shop, size, note, state, status = 0], i) => ({
     id: i + 1,
+    example: true as boolean | undefined,
     promo: undefined as { fin: string; sponsor: boolean } | undefined,
     publishedAt: undefined as string | undefined,
     title,

@@ -79,15 +79,31 @@ export const catalogue = cache(async (): Promise<Data> => {
       ),
     };
   });
+  // The sample IDs (1–20) are separate from production numbers (10001+).
+  const examples = items.map(i => {
+    const sale = demoSales[i.id];
+    const options = sale ? inventory(sale, i.price, []).options : [];
+    return {
+      ...i,
+      title: "Exemple · " + i.title,
+      shop: data.shops.length + i.shop,
+      photos: ["/demo/" + i.id + ".webp"],
+      options,
+    };
+  });
+  const sampleShops = shops.map(s => ({
+    ...s, slug: "exemple-" + s.slug, name: "Exemple · " + s.name,
+    landmark: "Boutique fictive", hours: "Aucun retrait", pin: [],
+  }));
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;
   const realtime = key?.startsWith("sb_publishable_")
     ? { url: process.env.SUPABASE_URL!, key }
     : undefined;
   return {
     realtime,
-    shops: data.shops,
-    items: list,
+    shops: [...data.shops, ...sampleShops],
+    items: [...list, ...examples],
     version: data.version,
-    sales,
+    sales: {...demoSales, ...sales},
   };
 });

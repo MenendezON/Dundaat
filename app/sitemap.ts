@@ -15,8 +15,8 @@ export default async function sitemap() {
   if (production) {
     const { items, shops } = await catalogue();
     paths.push(
-      ...shops.map((s) => "/boutiques/" + s.slug),
-      ...items.map(articlePath),
+      ...shops.filter(s=>!s.example).map((s) => "/boutiques/" + s.slug),
+      ...items.filter(i=>!i.example).map(articlePath),
     );
   }
   return paths.map((path) => ({ url: new URL(path, site).href }));

@@ -51,7 +51,7 @@ export default function Product({
   const i = live.find((it) => it.id === original.id)!;
   const sale = demoSales[i.id];
   function track(action: string) {
-    if (version && accepted())
+    if (!i.example && version && accepted())
       void fetch("/api/evenement", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -248,11 +248,12 @@ export default function Product({
               )}
               <NewBadge date={i.publishedAt} />
               <span className={available ? "stock" : "stock unavailable"}>
-                {i.status}
+                {i.example ? "Exemple · Hors vente" : i.status}
               </span>
               {sale ? modes[sale.mode] : "Pièce unique"}
             </div>
             <h1>{i.title}</h1>
+            {i.example && <p className="notice">Article fictif. Prix indicatif, aucune commande ni livraison possible.</p>}
             {sale && option && (
               <div className="options">
                 {i.options.map((o, j) => (
@@ -337,7 +338,7 @@ export default function Product({
               </div>
               <ChevronRight />
             </Link>
-            {!sold && (available || i.status === "Réservé") && (
+            {!i.example && !sold && (available || i.status === "Réservé") && (
               <div className="buy">
                 <button onClick={order}>
                   <MessageCircle size={21} />
@@ -347,7 +348,7 @@ export default function Product({
                 </button>
               </div>
             )}
-            {available && (
+            {!i.example && available && (
               <>
                 <div className="contact">
                   <button
@@ -398,14 +399,14 @@ export default function Product({
           </div>
         </div>
       </main>
-      <Chat
+      {!i.example && <Chat
         product={{
           title: i.title + detail,
           price: formatPrice(cost),
           photo: photos[0],
           link,
         }}
-      />
+      />}
       <dialog
         ref={dialog}
         aria-label={view}
