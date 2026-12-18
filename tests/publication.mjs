@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { remaining } from "../app/publication.ts";
+const date = "2026-12-11T12:00:00Z";
+const start = Date.parse(date);
+const end = Date.parse("2026-12-18T12:00:00Z");
+assert.equal(remaining(date, start), 604800000);
+assert.equal(remaining(date, end - 1), 1);
+assert.equal(remaining(date, end), 0);
+assert.equal(remaining(date, end + 1), 0);
+assert.equal(remaining(date, start - 1), 0);
+assert.equal(remaining(undefined, start), 0);
+assert.equal(remaining("invalide", start), 0);

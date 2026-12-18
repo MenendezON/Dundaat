@@ -28,7 +28,10 @@ type Row = Omit<Item, "category" | "shop"> & {
   moves: Move[];
 };
 export const catalogue = cache(async (): Promise<Data> => {
-  if (!production) return { items, shops, sales: demoSales, version: "" };
+  if (!production) return {
+    items: items.map((item,index)=>({...item,publishedAt:new Date(Date.now()-(1+index*2)*86400000).toISOString()})),
+    shops, sales: demoSales, version: ""
+  };
   const { data, error } = await backend().rpc("catalogue");
   if (error || !data) throw Error("Catalogue indisponible");
   const sales: Record<number, Sale> = {};

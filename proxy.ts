@@ -12,7 +12,7 @@ export async function proxy(request: NextRequest) {
       new URL(request.nextUrl.pathname + request.nextUrl.search, site),
       308,
     );
-  if (!/^\/(admin|espace|connexion)(\/|$)/.test(request.nextUrl.pathname))
+  if (!/^\/(admin|espace|connexion|profil)(\/|$)/.test(request.nextUrl.pathname))
     return NextResponse.next();
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;

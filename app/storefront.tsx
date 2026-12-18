@@ -1,9 +1,11 @@
 "use client";
 import Image from "next/image";
+import NewBadge from "./new-badge";
 import Chat from "./chat";
 import { useData } from "./use-inventory";
 import { useState, useEffect } from "react";
 import {
+  CircleUserRound,
   Heart,
   Search,
   Store,
@@ -99,6 +101,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
 
               className="w-full text-left"
             >
+              <NewBadge date={i.publishedAt} overlay />
               <img
                 className="tile"
                 width="305"
@@ -184,6 +187,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
               [Grid2X2, "Catalogue"],
               [Heart, favorites],
               [Store, "Boutiques"],
+              [CircleUserRound, "Profil"],
             ] as const
           ).map(([Icon, name]) => {
             const label = String(name);
@@ -191,6 +195,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
               <button
                 key={label}
                 onClick={() => {
+                  if (label === "Profil") return router.push("/profil");
                   if (filters) {
                     if (label === "Catalogue") setMode(recent);
                     if (label === favorites) {

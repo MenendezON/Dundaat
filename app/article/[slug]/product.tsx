@@ -1,5 +1,6 @@
 "use client";
 import { accepted } from "../../preferences";
+import NewBadge from "../../new-badge";
 import Chat from "../../chat";
 import { useData } from "../../use-inventory";
 import { useState, useRef, useEffect } from "react";
@@ -239,7 +240,8 @@ export default function Product({
             {gallery()}
           </div>
           <div className="details">
-            <div className="flex gap-3 items-center text-sm">
+            <div className="flex flex-wrap gap-3 items-center text-sm">
+              <NewBadge date={i.publishedAt} />
               <span className={available ? "stock" : "stock unavailable"}>
                 {i.status}
               </span>
@@ -382,7 +384,7 @@ export default function Product({
                       key={a.id}
                       href={articlePath(a)}
                     >
-                      {a.title} · {formatPrice(a.price)} →
+                      <NewBadge date={a.publishedAt} /> {a.title} · {formatPrice(a.price)} →
                     </Link>
                   ))}
               </>

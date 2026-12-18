@@ -4,7 +4,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/connexion", "/espace", "/api/"],
+      disallow: ["/profil", "/admin", "/connexion", "/espace", "/api/"],
     },
     sitemap: new URL("/sitemap.xml", site).href,
   };

@@ -641,3 +641,24 @@ select:user-invalid,
     bottom: 20px;
   }
 }
+.stocklink {position:relative;display:block}
+time.fresh {
+  display:inline-block;
+  background:#e3a83b;
+  color:#2b2116;
+  border-radius:24px;
+  padding:5px 10px;
+  font:600 12px/1.3 Inter,sans-serif;
+  vertical-align:middle;
+}
+time.fresh.overlay {position:absolute;top:10px;left:8px;box-shadow:0 2px 6px #34200f24}
+header nav button {min-width:44px;min-height:44px}
+@media(max-width:759px){
+  header nav {gap:0;padding-inline:1%;align-items:start}
+  header nav button {width:20%;padding:0;line-height:1.2}
+}
+@media(min-width:760px) and (max-width:1000px){
+  header nav {gap:9px}
+  header nav button {font-size:11px}
+  header form {flex:1;min-width:120px}
+}

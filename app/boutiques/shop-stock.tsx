@@ -1,4 +1,5 @@
 "use client";
+import NewBadge from "../new-badge";
 import Link from "next/link";
 import { useData } from "../use-inventory";
 import { Clock, MapPin, ArrowRight } from "lucide-react";
@@ -63,6 +64,7 @@ export function ShopStock({ id }: { id: number }) {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {available.map((i) => (
           <ArticleLink className="stocklink" href={articlePath(i)} key={i.id}>
+            <NewBadge date={i.publishedAt} overlay />
             <img
               className="tile"
               src={i.photos?.[0] ?? "/demo/" + i.id + ".webp"}
