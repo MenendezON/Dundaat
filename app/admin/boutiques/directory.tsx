@@ -10,6 +10,7 @@ import {
   ChevronRight,
   ArrowLeft,
 } from "lucide-react";
+import { Location, Hours } from "./details";
 import { save } from "./save";
 type Member = { email: string; role: string; actif: boolean };
 const labels = {
@@ -270,44 +271,41 @@ export default function Directory({
                 }}
               >
                 <div className="fields">
-                  {(Object.keys(labels) as (keyof typeof labels)[]).map((k) => {
-                    const coord = k === "latitude" || k === "longitude",
-                      tel = k === "telephone" || k === "whatsapp",
-                      limit = k === "latitude" ? 90 : 180;
-                    return (
-                      <label key={k}>
-                        {labels[k]}
-                        <input
-                          required
-                          name={k}
-                          type={coord ? "number" : tel ? "tel" : "text"}
-                          maxLength={150}
-                          pattern={!coord ? ".*\\S.*" : undefined}
-                          step="any"
-                          min={-limit}
-                          max={limit}
-                          defaultValue={current?.[k] ?? ""}
-                          placeholder={tel ? "+221 7X XXX XX XX" : ""}
-                          onBlur={(e) => {
-                            if (tel) e.target.value = phone(e.target.value);
-                          }}
-                        />
-                      </label>
-                    );
-                  })}
+                  {(["nom", "quartier", "telephone", "whatsapp"] as const).map(
+                    (k) => {
+                      const tel = k === "telephone" || k === "whatsapp";
+                      return (
+                        <label key={k}>
+                          {labels[k]}
+                          <input
+                            required
+                            name={k}
+                            type={tel ? "tel" : "text"}
+                            maxLength={150}
+                            pattern=".*\S.*"
+                            defaultValue={current?.[k] ?? ""}
+                            placeholder={
+                              tel
+                                ? "+221 7X XXX XX XX"
+                                : k === "quartier"
+                                  ? "Ex. Ouakam"
+                                  : ""
+                            }
+                            onBlur={(e) => {
+                              if (tel) e.target.value = phone(e.target.value);
+                            }}
+                          />
+                        </label>
+                      );
+                    },
+                  )}
                 </div>
-                <a
-                  target="_blank"
-                  rel="noreferrer"
-                  href={
-                    "https://www.openstreetmap.org/?mlat=" +
-                    (current?.latitude ?? 14.71) +
-                    "&mlon=" +
-                    (current?.longitude ?? -17.46)
-                  }
-                >
-                  Voir le repère sur OpenStreetMap ↗
-                </a>
+                <Location
+                  lat={current?.latitude}
+                  lon={current?.longitude}
+                  landmark={String(current?.repere ?? "")}
+                />
+                <Hours initial={String(current?.horaires ?? "")} />
                 <button className="primary">Enregistrer</button>
               </form>
             ) : (

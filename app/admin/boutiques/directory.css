@@ -147,3 +147,89 @@
     padding: 17px;
   }
 }
+.du-part {
+  border-top: 1px solid #dfd4c3;
+  margin-top: 22px;
+  padding: 18px 0 0;
+  font-size: 15px;
+}
+.du-part h3 {
+  font:
+    700 21px "Playfair Display",
+    serif;
+  color: #1f4d3a;
+}
+.du-tabs,
+.du-days,
+.du-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+.du-tabs button,
+.du-days button {
+  flex: 1 1 auto;
+  border-radius: 12px;
+  background: #f4ece1;
+  color: #1f4d3a;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+.du-tabs button[aria-pressed="true"],
+.du-tabs button[aria-expanded="true"],
+.du-days button[aria-pressed="true"] {
+  background: #1f4d3a;
+  color: white;
+}
+.du-days button {
+  min-width: 46px;
+}
+.du-times label {
+  flex: 1 1 100px;
+  min-width: 0;
+}
+.du-times select {
+  width: 100%;
+  border: 1px solid #ded4c6;
+  border-radius: 12px;
+  background: white;
+  padding: 10px;
+  min-height: 46px;
+}
+.du-map {
+  height: clamp(280px, 43dvh, 410px);
+  background: #f3e9dc;
+  border-radius: 14px;
+  margin: 12px 0;
+  isolation: isolate;
+}
+.du-map .maplibregl-ctrl button {
+  min-height: 36px;
+  width: 36px;
+  height: 36px;
+}
+.du-map .maplibregl-ctrl-attrib-button {
+  min-height: 24px;
+}
+.du-map .maplibregl-marker svg {
+  margin: 0;
+}
+.du-part [role="status"]:not(:empty),
+.du-part .du-summary {
+  padding: 10px 12px;
+  background: #edf3ee;
+  color: #1f4d3a;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+.du-part [role="alert"] {
+  color: #992d16;
+}
+.du-part label {
+  display: block;
+}
+.du-part > a {
+  display: inline-block;
+  padding: 10px 0;
+}
