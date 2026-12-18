@@ -1,5 +1,5 @@
 import { seo } from "../../site";
-import { catalogue } from "../../public-data";
+import { backend, production, catalogue } from "../../public-data";
 import { Provider } from "../../use-inventory";
 export const dynamic = "force-dynamic";
 import { ShopStock } from "../shop-stock";
@@ -28,6 +28,9 @@ export default async function Page(props: Props) {
   const s = await findShop(props);
   const { shops } = await catalogue();
   const id = shops.indexOf(s);
+  const images = production
+    ? (await backend().rpc("visuels_boutique", { adresse: s.slug })).data
+    : null;
   const data = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -53,8 +56,29 @@ export default async function Page(props: Props) {
         <ArrowLeft size={18} />
         Toutes les boutiques
       </Link>
+      {images?.couverture && (
+        <img
+          style={{
+            width: "100%",
+            maxHeight: 360,
+            objectFit: "cover",
+            borderRadius: 20,
+          }}
+          src={"data:image/webp;base64," + images.couverture}
+          alt={"Couverture de " + s.name}
+        />
+      )}
       <div className="profile">
         <div>
+          {images?.logo && (
+            <img
+              width={96}
+              height={96}
+              style={{ borderRadius: 18 }}
+              src={"data:image/webp;base64," + images.logo}
+              alt={"Logo de " + s.name}
+            />
+          )}
           <h1>{s.name}</h1>
           <p>
             <MapPin />

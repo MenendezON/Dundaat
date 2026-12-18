@@ -208,22 +208,29 @@ export default function Board({
               </select>
             )}
           </div>
-          <div className="numbers">
-            <div>
-              <Eye />
-              {stock.reduce((a, r) => a + r.vues, 0)} <span>Vues</span>
-            </div>
-            <div>
-              <MessageCircle />
-              {stock.reduce((a, r) => a + r.clics, 0)}{" "}
-              <span>Clics WhatsApp</span>
-            </div>
-          </div>
-          <p>
-            7 derniers jours · Un clic ne confirme pas l’envoi d’un message.
-          </p>
+          {shop.role === "gerant" && (
+            <>
+              <div className="numbers">
+                <div>
+                  <Eye />
+                  {stock.reduce((a, r) => a + r.vues, 0)} <span>Vues</span>
+                </div>
+                <div>
+                  <MessageCircle />
+                  {stock.reduce((a, r) => a + r.clics, 0)}{" "}
+                  <span>Clics WhatsApp</span>
+                </div>
+              </div>
+              <p>
+                7 derniers jours · Un clic ne confirme pas l’envoi d’un message.
+              </p>
+            </>
+          )}
         </div>
         <div className="shortcuts">
+          {!demo && shop.role === "gerant" && (
+            <a href={"/espace/boutique?id=" + shop.id}>Ma boutique</a>
+          )}
           <button
             onClick={() =>
               router.push(
@@ -354,12 +361,14 @@ export default function Board({
                 )}
                 <p>{i.prix_fcfa.toLocaleString("fr-FR")} FCFA</p>
               </div>
-              <div className="metrics">
-                <Eye aria-label="Vues" />
-                {i.vues}
-                <MessageCircle aria-label="Clics WhatsApp" />
-                {i.clics}
-              </div>
+              {shop.role === "gerant" && (
+                <div className="metrics">
+                  <Eye aria-label="Vues" />
+                  {i.vues}
+                  <MessageCircle aria-label="Clics WhatsApp" />
+                  {i.clics}
+                </div>
+              )}
               {i.offre && i.offre.mode !== "single" ? (
                 <Manage
                   row={i}

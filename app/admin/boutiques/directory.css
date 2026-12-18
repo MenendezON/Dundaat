@@ -233,3 +233,33 @@
   display: inline-block;
   padding: 10px 0;
 }
+.partners .partner details {
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #faf5ef;
+  overflow-wrap: anywhere;
+}
+.partners .partner summary {
+  cursor: pointer;
+  color: #1f4d3a;
+  font-weight: 650;
+}
+.partners .partner .member b {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.partners .partner form {
+  min-width: 0;
+}
+.partners .partner button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.partners [role="status"] {
+  background: #f3e9dc;
+  border-left: 4px solid #a14c25;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 14px 0;
+}

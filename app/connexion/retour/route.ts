@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 export async function GET(request: Request) {
   const code = new URL(request.url).searchParams.get("code");
   const db = await client(true);
-  if (!db || !code) redirect("/connexion?erreur=lien");
+  if (!code) redirect("/connexion/invitation");
+  if (!db) redirect("/connexion?erreur=lien");
   const { error } = await db.auth.exchangeCodeForSession(code);
   if (error) redirect("/connexion?erreur=lien");
   if ((await db.rpc("est_admin")).data === true) redirect("/admin");
