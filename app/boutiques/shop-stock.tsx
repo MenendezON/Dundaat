@@ -64,18 +64,18 @@ export function ShopStock({ id }: { id: number }) {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {available.map((i) => (
           <ArticleLink className="stocklink" href={articlePath(i)} key={i.id}>
-            {i.promo && (
-              <em className="spotlabel">
-                ★ {i.promo.sponsor ? "Sponsorisé" : "En vedette"}
-              </em>
-            )}
-            <NewBadge date={i.publishedAt} overlay />
+            <NewBadge sponsor={i.promo?.sponsor} date={i.publishedAt} overlay />
             <img
               className="tile"
               src={i.photos?.[0] ?? "/demo/" + i.id + ".webp"}
               loading="lazy"
               alt={i.title}
             />
+            {i.promo && !i.promo.sponsor && (
+              <em className="spotlabel">
+                ★ En vedette
+              </em>
+            )}
             <b>
               {demoSales[i.id]?.mode === "set" ? "Dès " : ""}
               {formatPrice(i.price)}

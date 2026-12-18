@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { remaining } from "./publication";
 
-export default function NewBadge({ date, overlay = false }: {date?:string; overlay?:boolean}) {
+export default function NewBadge({ date, sponsor, overlay = false }: {date?:string; sponsor?:boolean; overlay?:boolean}) {
   const [active, setActive] = useState<string>();
   useEffect(() => {
     let timer: number | undefined;
@@ -21,6 +21,7 @@ export default function NewBadge({ date, overlay = false }: {date?:string; overl
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [date]);
+  if (sponsor) return <em className={overlay ? "spotlabel sponsored-overlay" : "spotlabel"}>★ Sponsorisé</em>;
   return date && active === date ? (
     <time dateTime={date} className={overlay ? "fresh overlay" : "fresh"}>Nouveau</time>
   ) : null;

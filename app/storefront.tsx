@@ -93,9 +93,9 @@ export default function Storefront({ filters }: { filters?: Filters }) {
     mode === recent
       ? available.filter((i) => !i.example && !i.promo).slice(0, 4)
       : items.filter((i) => saved.includes(i.id));
-  function cards(list: typeof items) {
+  function cards(list: typeof items, layout = "") {
     return (
-      <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-6">
+      <div className={"grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-6 "+layout} tabIndex={layout==="feature-strip"?0:undefined}>
         {list.map((i) => (
           <article key={i.id}>
             <ArticleLink
@@ -103,7 +103,7 @@ export default function Storefront({ filters }: { filters?: Filters }) {
 
               className="w-full text-left"
             >
-              {i.example ? <time className="fresh overlay">Exemple</time> : <NewBadge date={i.publishedAt} overlay />}
+              {i.example ? <time className="fresh overlay">Exemple</time> : <NewBadge date={i.publishedAt} sponsor={i.promo?.sponsor} overlay />}
               <img
                 className="tile"
                 width="305"
@@ -118,9 +118,9 @@ export default function Storefront({ filters }: { filters?: Filters }) {
               </b>
               <span className="block">{i.title}</span>
               {samples.some(s=>s.id===i.id) && <em className="spotlabel">{[1,3].includes(i.id)?"Exemple sponsorisé":"Exemple en vedette"}</em>}
-              {i.promo && (
+              {i.promo && !i.promo.sponsor && (
                 <em className="spotlabel">
-                  ★ {i.promo.sponsor ? "Sponsorisé" : "En vedette"}
+                  ★ En vedette
                 </em>
               )}
               {filters && (
@@ -302,12 +302,18 @@ export default function Storefront({ filters }: { filters?: Filters }) {
                 </button>
               ))}
             </div>
-            {mode === recent && featured.length > 0 && (
+            {mode === recent && featured.length + samples.length > 0 && (
               <section>
                 <div className="row">
-                  <h2>En vedette</h2>
+                  <h2>Articles en vedette</h2>
+                  <div className="strip-actions">
+                    {[-1,1].map(step=><button key={step} aria-label={step<0?"Vedettes précédentes":"Vedettes suivantes"} onClick={e=>{
+                      const row=e.currentTarget.closest("section")?.querySelector(".feature-strip");
+                      if(row)row.scrollBy({left:step*row.clientWidth,behavior:"smooth"});
+                    }}>{step<0?"←":"→"}</button>)}
+                  </div>
                 </div>
-                {cards(featured)}
+                {cards([...featured,...samples],"feature-strip")}
               </section>
             )}
             <section
@@ -347,12 +353,16 @@ export default function Storefront({ filters }: { filters?: Filters }) {
                 {cards(bargains.slice(version ? 0 : 2, version ? 4 : 6))}
               </section>
             )}
-            {mode === recent && samples.length > 0 && <section>
-              <div className="row"><h2>En vedette · Exemples</h2>
-              <button onClick={()=>router.push("/catalogue?q=exemple&statut=Tous")}>Voir les 20 exemples <ArrowRight size={17}/></button></div>
-              <p className="mb-4">Articles fictifs, présentés à titre d’illustration. Aucune commande possible.</p>
-              {cards(samples)}
-            </section>}
+            {mode === recent && items.length > 0 && (
+              <section>
+                <div className="row">
+                  <h2>Tous les articles</h2>
+                  <button onClick={()=>router.push(url({statut:"Tous"}))}>Voir tout <ArrowRight size={17}/></button>
+                </div>
+                {cards(items.slice(0,12),"all-preview")}
+                {samples.length>0 && <p className="mt-4 text-sm">Les articles marqués « Exemple » sont fictifs et hors vente. <a className="underline" href="/catalogue?q=exemple&statut=Tous">Voir les exemples</a></p>}
+              </section>
+            )}
             <section id="boutiques">
               {!shops.length && (
                 <p>Les adresses des boutiques seront bientôt disponibles.</p>
